@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unseen | Discover the Extraordinary</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #08090b;
+            --text: #f5f3f8;
+            --muted: #b8b5c0;
+            --purple: #bd83f5;
+            --line: rgba(255, 255, 255, .13);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            min-height: 76px;
+            padding: 0 4.2%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            position: relative;
+            z-index: 5;
+            background: #08090b;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 220px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            font-size: 39px;
+            width: 46px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transform: scaleX(1.2);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(22px, 3vw, 52px);
+            font-size: 14px;
+            font-weight: 600;
+            color: #e5e2e9;
+        }
+
+        .nav a {
+            padding: 9px 0;
+            transition: color .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--purple);
+        }
+
+        .nav a.active {
+            border-bottom: 2px solid var(--purple);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 21px;
+            border-radius: 30px;
+            background: linear-gradient(110deg, #c98cff, #a66be8);
+            color: #17101f;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px #a66be844;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 430px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 49% 51%;
+            overflow: hidden;
+            background: #090a0c;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            padding: 52px 5% 38px 19%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: #090a0c;
+        }
+
+        .hero-copy:after {
+            content: "";
+            position: absolute;
+            top: -12%;
+            right: -115px;
+            width: 170px;
+            height: 125%;
+            background: #090a0c;
+            transform: skewX(-28deg);
+            border-right: 12px solid rgba(190, 133, 247, .18);
+            z-index: -1;
+        }
+
+        .eyebrow {
+            color: #e5ddeb;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin-bottom: 13px;
+        }
+
+        .hero-title {
+            font-size: clamp(46px, 5.4vw, 76px);
+            line-height: .99;
+            letter-spacing: -3px;
+            font-weight: 800;
+            max-width: 520px;
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--purple);
+        }
+
+        .hero-description {
+            max-width: 355px;
+            color: #d0ccd5;
+            line-height: 1.45;
+            font-size: 15px;
+            margin: 17px 0 21px;
+        }
+
+        .hero-image {
+            min-height: 430px;
+            background:
+                linear-gradient(90deg, rgba(8, 9, 11, .08), transparent 35%),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=90") center 48%/cover;
+            clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%, 0 38%);
+            position: relative;
+        }
+
+        .hero-image:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(4, 5, 8, .25), transparent 55%);
+        }
+
+        .scroll-note {
+            position: absolute;
+            left: 3.4%;
+            bottom: 46px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #d5d1db;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .scroll-note:after {
+            content: "";
+            height: 43px;
+            width: 1px;
+            background: var(--purple);
+        }
+
+        /* COMMUNITY */
+
+        .community {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #d8d4dc;
+            font-size: 12px;
+            margin-top: 17px;
+        }
+
+        .avatars {
+            display: flex;
+            padding-left: 5px;
+        }
+
+        .avatar {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            border: 2px solid #17151a;
+            margin-left: -5px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .avatar:nth-child(1) {
+            background-image: url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80");
+        }
+
+        .avatar:nth-child(2) {
+            background-image: url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80");
+        }
+
+        .avatar:nth-child(3) {
+            background-image: url("https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80");
+        }
+
+        /* CATEGORIES */
+
+        .section {
+            padding: 24px 4.2%;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: 1.55fr repeat(5, 1fr);
+            gap: 20px;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding-top: 24px;
+            padding-bottom: 28px;
+        }
+
+        .section-kicker {
+            color: var(--purple);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .section-intro h2 {
+            font-size: clamp(22px, 2vw, 29px);
+            line-height: 1.12;
+            letter-spacing: -.8px;
+            max-width: 260px;
+        }
+
+        .section-intro p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 9px;
+            max-width: 245px;
+        }
+
+        .category-card {
+            height: 128px;
+            border-radius: 17px;
+            overflow: hidden;
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: flex-end;
+            padding: 13px;
+            font-weight: 700;
+            font-size: 14px;
+            background-position: center;
+            background-size: cover;
+            transition: transform .25s;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .83), transparent 78%);
+        }
+
+        .category-card:after {
+            content: "↗";
+            position: absolute;
+            right: 11px;
+            bottom: 10px;
+            width: 29px;
+            height: 29px;
+            border: 1px solid white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            background: rgba(0, 0, 0, .25);
+        }
+
+        .category-card span {
+            padding-right: 31px;
+        }
+
+        .nature {
+            background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600");
+        }
+
+        .space {
+            background-image: url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600");
+        }
+
+        .history {
+            background-image: url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=600");
+        }
+
+        .ocean {
+            background-image: url("https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=600");
+        }
+
+        .places {
+            background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600");
+        }
+
+        /* FEATURED DISCOVERY */
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1.3fr .9fr .65fr;
+            gap: 4%;
+            align-items: center;
+            padding-top: 18px;
+            padding-bottom: 25px;
+        }
+
+        .feature-photo {
+            height: 160px;
+            border-radius: 18px;
+            background: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200") center/cover;
+            border: 1px solid rgba(255, 255, 255, .5);
+            box-shadow: 0 10px 35px #0008;
+        }
+
+        .feature-copy h2 {
+            font-size: clamp(25px, 2.4vw, 34px);
+            line-height: 1.08;
+            margin: 5px 0 9px;
+            letter-spacing: -.8px;
+        }
+
+        .feature-copy h2 span {
+            color: var(--purple);
+        }
+
+        .feature-copy p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--muted);
+            max-width: 410px;
+            margin-bottom: 13px;
+        }
+
+        .outline-link {
+            display: inline-flex;
+            gap: 12px;
+            align-items: center;
+            padding: 9px 17px;
+            border: 1px solid #a96fe0;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .outline-link:hover {
+            background: #a96fe022;
+        }
+
+        /* QUOTE */
+
+        .quote {
+            border-left: 1px solid rgba(255, 255, 255, .55);
+            padding: 6px 0 6px 24%;
+            min-height: 145px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .025));
+        }
+
+        .quote-mark {
+            color: var(--purple);
+            font-size: 48px;
+            line-height: .8;
+            font-weight: 800;
+        }
+
+        .quote p {
+            color: #ddd8e2;
+            font-style: italic;
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 230px;
+            margin: 8px 0;
+        }
+
+        .quote small {
+            color: #aaa5b0;
+            font-size: 11px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            min-height: 76px;
+            padding: 15px 4.2%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer .brand {
+            min-width: auto;
+            font-size: 13px;
+        }
+
+        .footer .brand-mark {
+            font-size: 31px;
+            width: 36px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: clamp(16px, 2.6vw, 40px);
+            font-size: 12px;
+            color: #d0ccd5;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .socials a {
+            width: 27px;
+            height: 27px;
+            border: 1px solid #55515b;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+        .socials a:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .copyright {
+            padding: 12px 4.2% 18px;
+            display: flex;
+            justify-content: space-between;
+            color: #8e8995;
+            font-size: 11px;
+            letter-spacing: .4px;
+        }
+
+        .copyright span:last-child {
+            letter-spacing: 2px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+            .hero-copy {
+                padding-left: 12%;
+            }
+
+            .categories {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .section-intro {
+                grid-column: 1 / -1;
+            }
+
+            .section-intro h2,
+            .section-intro p {
+                max-width: 520px;
+            }
+
+            .category-card {
+                height: 115px;
+            }
+
+            .featured {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quote {
+                grid-column: 1 / -1;
+                padding-left: 25px;
+                min-height: 95px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .site-header {
+                height: auto;
+                min-height: 70px;
+                padding: 17px 5%;
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                min-width: 0;
+                font-size: 14px;
+            }
+
+            .brand-mark {
+                font-size: 32px;
+                width: 37px;
+            }
+
+            .nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                font-size: 12px;
+            }
+
+            .header-cta {
+                padding: 10px 14px;
+                font-size: 11px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                padding: 58px 8% 35px 12%;
+                min-height: 350px;
+            }
+
+            .hero-copy:after {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: clamp(49px, 13vw, 68px);
+            }
+
+            .hero-image {
+                min-height: 260px;
+                clip-path: none;
+            }
+
+            .scroll-note {
+                left: 3%;
+                bottom: 45px;
+                font-size: 10px;
+            }
+
+            .section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .section-intro {
+                grid-column: 1 / -1;
+                margin-bottom: 7px;
+            }
+
+            .category-card {
+                height: 125px;
+            }
+
+            .category-card:last-child {
+                grid-column: span 2;
+            }
+
+            .featured {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 25px;
+            }
+
+            .feature-photo {
+                height: 210px;
+            }
+
+            .quote {
+                grid-column: auto;
+                padding-left: 20px;
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+
+            .footer-nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .copyright {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .copyright span:last-child {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .header-cta {
+                display: none;
+            }
+
+            .nav {
+                font-size: 11px;
+            }
+
+            .category-card {
+                height: 110px;
+                font-size: 12px;
+            }
+
+            .community {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header" id="home">
+
+        <a class="brand" href="#home">
+            <span class="brand-mark">⛰</span>
+            <span>THE UNSEEN</span>
+        </a>
+
+        <nav class="nav">
+            <a class="active" href="#home">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#collections">Collections</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="pill header-cta" href="#explore">
+            Discover More <span>→</span>
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    EXPLORE • DISCOVER • EXPERIENCE
+                </p>
+
+                <h1 class="hero-title">
+                    The Unseen
+                    <span>World</span>
+                </h1>
+
+                <p class="hero-description">
+                    A unique journey through the rarest places,
+                    most fascinating facts and hidden wonders
+                    of our world.
+                </p>
+
+                <a class="pill" href="#explore">
+                    Start Exploring <span>→</span>
+                </a>
+
+                <div class="community">
+                    <div class="avatars">
+                        <span class="avatar"></span>
+                        <span class="avatar"></span>
+                        <span class="avatar"></span>
+                    </div>
+
+                    <span>Join 100K+ Explorers</span>
+                </div>
+
+            </div>
+
+            <div class="hero-image" role="img" aria-label="Mountain peaks above the clouds at sunset">
+            </div>
+
+            <div class="scroll-note">
+                Scroll Down
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+
+        <section class="section categories" id="explore">
+
+            <div class="section-intro">
+
+                <div class="section-kicker">
+                    — &nbsp; CATEGORIES
+                </div>
+
+                <h2>Explore What Fascinates You</h2>
+
+                <p>
+                    Dive into different categories and
+                    discover something new.
+                </p>
+
+            </div>
+
+            <a class="category-card nature" href="#collections">
+                <span>♢ &nbsp; Nature</span>
+            </a>
+
+            <a class="category-card space" href="#collections">
+                <span>◉ &nbsp; Space</span>
+            </a>
+
+            <a class="category-card history" href="#collections">
+                <span>▤ &nbsp; History</span>
+            </a>
+
+            <a class="category-card ocean" href="#collections">
+                <span>≋ &nbsp; Ocean</span>
+            </a>
+
+            <a class="category-card places" href="#collections">
+                <span>♣ &nbsp; Places</span>
+            </a>
+
+        </section>
+
+        <!-- FEATURED DISCOVERY -->
+
+        <section class="section featured" id="collections">
+
+            <div class="feature-photo" role="img" aria-label="Ancient stone ruins hidden in a lush forest">
+            </div>
+
+            <div class="feature-copy">
+
+                <div class="section-kicker">
+                    — &nbsp; FEATURED DISCOVERY
+                </div>
+
+                <h2>
+                    The Lost City
+                    <br>
+                    of <span>Atlantis?</span>
+                </h2>
+
+                <p>
+                    A legendary city lost beneath the waves,
+                    a mystery that still captivates the world.
+                </p>
+
+                <a class="outline-link" href="#about">
+                    Read More <span>→</span>
+                </a>
+
+            </div>
+
+            <aside class="quote" id="about">
+
+                <div class="quote-mark">“</div>
+
+                <p>
+                    Some mysteries are not meant to be solved,
+                    but to be explored forever.
+                </p>
+
+                <small>— The Unseen</small>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <div class="footer">
+
+            <a class="brand" href="#home">
+                <span class="brand-mark">⛰</span>
+                <span>THE UNSEEN</span>
+            </a>
+
+            <nav class="footer-nav">
+                <a href="#home">Home</a>
+                <a href="#explore">Explore</a>
+                <a href="#collections">Collections</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="socials">
+                <a href="#contact">▶</a>
+                <a href="#contact">◎</a>
+                <a href="#contact">𝕏</a>
+                <a href="#contact">in</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <span>© 2026 The Unseen. All rights reserved.</span>
+            <span>DISCOVER THE EXTRAORDINARY</span>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
